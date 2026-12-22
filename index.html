@@ -29,7 +29,7 @@
             <polyline points="2 12 12 17 22 12" />
           </svg>
         </span>
-        <span class="brand-text">Nova<span class="accent">Cloud</span></span>
+        <span class="brand-text" data-env="siteName">Nova<span class="accent">Cloud</span></span>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
@@ -57,7 +57,7 @@
         <div class="hero-content reveal">
           <div class="badge">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Next-Gen Cloud &amp; DevOps Platform</span>
+            <span data-env="siteTagline">Next-Gen Cloud &amp; DevOps Platform</span>
           </div>
           <h1 class="hero-title">
             Ship Faster with <span class="gradient-text">Resilient</span> Cloud Infrastructure
@@ -274,7 +274,7 @@
               </div>
               <div>
                 <span class="info-label">Email</span>
-                <a href="mailto:hello@novacloud.io" class="info-value">hello@novacloud.io</a>
+                <a href="mailto:hello@novacloud.io" class="info-value" data-env="contactEmail">hello@novacloud.io</a>
               </div>
             </div>
 
@@ -287,7 +287,7 @@
               </div>
               <div>
                 <span class="info-label">Location</span>
-                <span class="info-value">Jakarta &amp; Remote Worldwide</span>
+                <span class="info-value" data-env="location">Jakarta &amp; Remote Worldwide</span>
               </div>
             </div>
           </div>
@@ -324,7 +324,7 @@
     <div class="container footer-content">
       <div class="footer-brand">
         <a href="#home" class="brand">
-          <span class="brand-text">Nova<span class="accent">Cloud</span></span>
+          <span class="brand-text" data-env="siteName">Nova<span class="accent">Cloud</span></span>
         </a>
         <p>Modern cloud infrastructure &amp; DevOps automation for high-velocity teams.</p>
       </div>
@@ -334,10 +334,14 @@
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </div>
-      <p class="footer-copy">&copy; <span id="year"></span> NovaCloud. All rights reserved.</p>
+      <p class="footer-copy">
+        &copy; <span id="year"></span> <span data-env="siteNameText">NovaCloud</span>. All rights reserved.
+        <span class="env-badge" id="env-badge"></span>
+      </p>
     </div>
   </footer>
 
+  <script src="env.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

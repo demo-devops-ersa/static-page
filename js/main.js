@@ -1,4 +1,54 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const env = Object.assign(
+    {
+      SITE_NAME: "NovaCloud",
+      SITE_TAGLINE: "Next-Gen Cloud & DevOps Platform",
+      APP_ENV: "local",
+      CONTACT_EMAIL: "hello@novacloud.io",
+      LOCATION: "Jakarta & Remote Worldwide",
+      CONFIG_SOURCE: "default"
+    },
+    window.__ENV__ || {}
+  );
+
+  if (env.SITE_NAME) {
+    document.title = `${env.SITE_NAME} | Modern Cloud & DevOps Engineering`;
+    document.querySelectorAll('[data-env="siteName"]').forEach((el) => {
+      if (env.SITE_NAME === "NovaCloud") {
+        el.innerHTML = 'Nova<span class="accent">Cloud</span>';
+      } else {
+        el.textContent = env.SITE_NAME;
+      }
+    });
+    document.querySelectorAll('[data-env="siteNameText"]').forEach((el) => {
+      el.textContent = env.SITE_NAME;
+    });
+  }
+
+  if (env.SITE_TAGLINE) {
+    document.querySelectorAll('[data-env="siteTagline"]').forEach((el) => {
+      el.textContent = env.SITE_TAGLINE;
+    });
+  }
+
+  if (env.CONTACT_EMAIL) {
+    document.querySelectorAll('[data-env="contactEmail"]').forEach((el) => {
+      el.textContent = env.CONTACT_EMAIL;
+      el.setAttribute("href", `mailto:${env.CONTACT_EMAIL}`);
+    });
+  }
+
+  if (env.LOCATION) {
+    document.querySelectorAll('[data-env="location"]').forEach((el) => {
+      el.textContent = env.LOCATION;
+    });
+  }
+
+  const envBadge = document.getElementById("env-badge");
+  if (envBadge) {
+    envBadge.textContent = `• ${env.APP_ENV} (${env.CONFIG_SOURCE})`;
+  }
+
   const navbar = document.getElementById("navbar");
   const menuToggle = document.getElementById("menu-toggle");
   const navLinks = document.getElementById("nav-links");
