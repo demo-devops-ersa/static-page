@@ -121,12 +121,14 @@ jobs:
           GHCR_USER: ${{ github.actor }}
         run: |
           set -euo pipefail
-          tsh ssh "${USER}@${ENDPOINT}" -- "mkdir -p ${WORKDIR}/ops"
-          tsh scp "${DOCKERCOMPOSE}" "${USER}@${ENDPOINT}:${WORKDIR}/${DOCKERCOMPOSE}"
-          tsh scp "env.js" "${USER}@${ENDPOINT}:${WORKDIR}/env.js"
+          COMPOSE_B64=$(base64 -w0 "${DOCKERCOMPOSE}")
+          ENV_B64=$(base64 -w0 "env.js")
           tsh ssh "${USER}@${ENDPOINT}" -- bash -s <<EOF
             set -euo pipefail
-            cd ${WORKDIR}
+            mkdir -p "${WORKDIR}/ops"
+            cd "${WORKDIR}"
+            echo "${COMPOSE_B64}" | base64 -d > "${DOCKERCOMPOSE}"
+            echo "${ENV_B64}" | base64 -d > env.js
             chmod 644 env.js
             echo "${GHCR_TOKEN}" | docker login ${REGISTRY} -u "${GHCR_USER}" --password-stdin
             export IMAGE_TAG="${IMAGE_TAG}"
