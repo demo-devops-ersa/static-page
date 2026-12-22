@@ -1,0 +1,10 @@
+.git
+.github
+.gitignore
+ops
+README.md
+docker-compose.yaml
+sonar-project.properties
+env.js
+.env
+.env.*

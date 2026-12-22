@@ -54,3 +54,61 @@ jobs:
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.image }}:${{ env.ENVIRONMENT }}
           cache-from: type=gha,scope=${{ env.ENVIRONMENT }}
           cache-to: type=gha,mode=max,scope=${{ env.ENVIRONMENT }}
+
+  deploy:
+    needs: build-and-push
+    environment: testing
+    runs-on: ubuntu-latest
+    env:
+      USER: ${{ vars.TELEPORT_USER }}
+      ENDPOINT: ${{ vars.TELEPORT_ENDPOINT }}
+      TOKEN_TELEPORT: ${{ secrets.TOKEN_TELEPORT }}
+      WORKDIR: ${{ vars.DEPLOY_WORKDIR || 'code/static-page-testing' }}
+      DOCKERCOMPOSE: "ops/docker-compose-testing.yml"
+      VAULT_PATH: "app/static-page/testing"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch secrets from Vault and render env.js
+        env:
+          VAULT_SERVER: ${{ secrets.VAULT_SERVER }}
+          VAULT_TOKEN: ${{ secrets.VAULT_TOKEN }}
+        run: |
+          set -euo pipefail
+          VAULT_ADDR="${VAULT_SERVER%/}"
+          MOUNT="${VAULT_PATH%%/*}"
+          SUBPATH="${VAULT_PATH#*/}"
+          RESP=$(curl -fsSL -H "X-Vault-Token: ${VAULT_TOKEN}" "${VAULT_ADDR}/v1/${MOUNT}/data/${SUBPATH}" 2>/dev/null \
+            || curl -fsSL -H "X-Vault-Token: ${VAULT_TOKEN}" "${VAULT_ADDR}/v1/${VAULT_PATH}")
+          SECRET_JSON=$(echo "${RESP}" | jq -c '.data.data // .data')
+          echo "${SECRET_JSON}" | jq -e 'type == "object"' >/dev/null
+          echo "window.__ENV__ = ${SECRET_JSON};" > env.js
+
+      - name: Fetch credentials using Machine ID
+        id: auth
+        uses: teleport-actions/auth@v2
+        with:
+          proxy: "${{ secrets.TELEPORT_SERVER }}:443"
+          token: "${{ env.TOKEN_TELEPORT }}"
+          certificate-ttl: 15m
+          anonymous-telemetry: 1
+
+      - name: Deploy via Teleport
+        env:
+          IMAGE_TAG: ${{ needs.build-and-push.outputs.env_tag }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+        run: |
+          set -euo pipefail
+          tsh ssh "${USER}@${ENDPOINT}" -- "mkdir -p ${WORKDIR}/ops"
+          tsh scp "${DOCKERCOMPOSE}" "${USER}@${ENDPOINT}:${WORKDIR}/${DOCKERCOMPOSE}"
+          tsh scp "env.js" "${USER}@${ENDPOINT}:${WORKDIR}/env.js"
+          tsh ssh "${USER}@${ENDPOINT}" -- bash -s <<EOF
+            set -euo pipefail
+            cd ${WORKDIR}
+            chmod 644 env.js
+            echo "${GHCR_TOKEN}" | docker login ${REGISTRY} -u "${GHCR_USER}" --password-stdin
+            export IMAGE_TAG="${IMAGE_TAG}"
+            docker compose -f "${DOCKERCOMPOSE}" pull
+            docker compose -f "${DOCKERCOMPOSE}" up -d --remove-orphans
+          EOF
