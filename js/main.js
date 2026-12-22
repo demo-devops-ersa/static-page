@@ -1,0 +1,143 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const navbar = document.getElementById("navbar");
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+  const navItems = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll("main section[id]");
+  const yearEl = document.getElementById("year");
+
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // Mobile menu toggle
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navItems.forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // Navbar scroll state & active section highlight
+  const updateOnScroll = () => {
+    if (navbar) {
+      navbar.classList.toggle("scrolled", window.scrollY > 24);
+    }
+
+    const scrollPos = window.scrollY + 140;
+    sections.forEach((section) => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      const id = section.getAttribute("id");
+
+      if (scrollPos >= top && scrollPos < top + height) {
+        navItems.forEach((item) => {
+          item.classList.toggle("active", item.getAttribute("href") === `#${id}`);
+        });
+      }
+    });
+  };
+
+  window.addEventListener("scroll", updateOnScroll, { passive: true });
+  updateOnScroll();
+
+  // Interactive About tabs
+  const tabButtons = document.querySelectorAll(".tab-btn");
+  const tabPanels = document.querySelectorAll(".tab-panel");
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+
+      tabButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+
+      tabPanels.forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `tab-${target}`);
+      });
+    });
+  });
+
+  // Scroll reveal animation
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("visible"));
+  }
+
+  // Contact form validation & submission feedback
+  const contactForm = document.getElementById("contact-form");
+  const formStatus = document.getElementById("form-status");
+
+  if (contactForm && formStatus) {
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const nameInput = document.getElementById("name");
+      const emailInput = document.getElementById("email");
+      const messageInput = document.getElementById("message");
+
+      const nameError = document.getElementById("name-error");
+      const emailError = document.getElementById("email-error");
+      const messageError = document.getElementById("message-error");
+
+      let valid = true;
+      formStatus.textContent = "";
+      formStatus.className = "form-status";
+
+      if (!nameInput.value.trim()) {
+        nameError.textContent = "Please enter your name.";
+        valid = false;
+      } else {
+        nameError.textContent = "";
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(emailInput.value.trim())) {
+        emailError.textContent = "Please enter a valid email address.";
+        valid = false;
+      } else {
+        emailError.textContent = "";
+      }
+
+      if (messageInput.value.trim().length < 10) {
+        messageError.textContent = "Please provide at least 10 characters.";
+        valid = false;
+      } else {
+        messageError.textContent = "";
+      }
+
+      if (!valid) {
+        formStatus.textContent = "Please fix the highlighted fields above.";
+        formStatus.classList.add("error");
+        return;
+      }
+
+      formStatus.textContent = `Thanks, ${nameInput.value.trim()}! Your message has been received.`;
+      formStatus.classList.add("success");
+      contactForm.reset();
+    });
+  }
+});

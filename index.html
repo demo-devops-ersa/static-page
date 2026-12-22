@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NovaCloud — Modern Cloud Infrastructure, DevOps Automation, and High-Availability Platform Engineering." />
+  <title>NovaCloud | Modern Cloud &amp; DevOps Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="NovaCloud Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+        </span>
+        <span class="brand-text">Nova<span class="accent">Cloud</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Next-Gen Cloud &amp; DevOps Platform</span>
+          </div>
+          <h1 class="hero-title">
+            Ship Faster with <span class="gradient-text">Resilient</span> Cloud Infrastructure
+          </h1>
+          <p class="hero-subtitle">
+            We design, automate, and scale production-grade platforms. From zero-downtime CI/CD pipelines to hardened Kubernetes clusters, empower your engineering team to focus on building.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">
+              <span>Start a Project</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+            <a href="#features" class="btn btn-ghost">Explore Services</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value">99.99%</span>
+              <span class="stat-label">Uptime SLA</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value">&lt;20ms</span>
+              <span class="stat-label">Edge Latency</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value">10x</span>
+              <span class="stat-label">Deploy Velocity</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="glass-card terminal-card">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">deploy-pipeline.sh</span>
+              <span class="status-pill">HEALTHY</span>
+            </div>
+            <div class="terminal-body">
+              <pre><code><span class="cmd">$</span> novacloud deploy --env production
+<span class="muted">[1/4]</span> Building container image (nginx:1.27-alpine)... <span class="ok">done</span>
+<span class="muted">[2/4]</span> Running security &amp; SAST scans... <span class="ok">0 issues</span>
+<span class="muted">[3/4]</span> Rolling update across 3 availability zones... <span class="ok">done</span>
+<span class="muted">[4/4]</span> Verifying /healthz endpoint... <span class="ok">200 OK</span>
+
+<span class="accent-line">✓ Deployment live at https://edge.novacloud.io (1.8s)</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Capabilities</span>
+          <h2 class="section-title">Built for Modern Engineering Teams</h2>
+          <p class="section-subtitle">
+            Everything you need to run secure, observable, and infinitely scalable workloads in production.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="glass-card feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <h3>Cloud Architecture</h3>
+            <p>Multi-region, fault-tolerant infrastructure codified with Terraform and GitOps best practices.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3>CI/CD Automation</h3>
+            <p>Automated build, test, and canary deployment pipelines that eliminate manual release bottlenecks.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3>Zero-Trust Security</h3>
+            <p>Automated secret scanning, non-root containers, mTLS service mesh, and continuous compliance.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </div>
+            <h3>Edge Performance</h3>
+            <p>Global content delivery, HTTP/2, smart caching, and lightweight runtimes for sub-second loads.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            <h3>Full Observability</h3>
+            <p>Unified metrics, distributed tracing, and real-time alerting before users ever notice an issue.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                <line x1="6" y1="6" x2="6.01" y2="6" />
+                <line x1="6" y1="18" x2="6.01" y2="18" />
+              </svg>
+            </div>
+            <h3>Container Orchestration</h3>
+            <p>Production-hardened Docker and Kubernetes workloads with auto-scaling and self-healing pods.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+      <div class="container about-grid">
+        <div class="about-content reveal">
+          <span class="section-tag">About Us</span>
+          <h2 class="section-title">Engineering Reliability at Scale</h2>
+          <p class="about-lead">
+            NovaCloud was founded by platform engineers who believe great infrastructure should be invisible, predictable, and effortless to operate.
+          </p>
+          <p class="about-text">
+            We partner with startups and enterprises to modernize legacy systems, streamline developer workflows, and build resilient cloud-native foundations.
+          </p>
+
+          <div class="tabs" role="tablist" aria-label="Company details">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="mission">Our Mission</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="stack">Tech Stack</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="workflow">Workflow</button>
+          </div>
+
+          <div class="glass-card tab-panel active" id="tab-mission" role="tabpanel">
+            <p>To eliminate operational friction so software teams can ship high-impact products with confidence every single day.</p>
+          </div>
+          <div class="glass-card tab-panel" id="tab-stack" role="tabpanel">
+            <p>Kubernetes, Docker, Terraform, GitHub Actions, Prometheus, Grafana, Go, Nginx, and cloud-native edge networks.</p>
+          </div>
+          <div class="glass-card tab-panel" id="tab-workflow" role="tabpanel">
+            <p>1. Audit &amp; Architecture &rarr; 2. Infrastructure as Code &rarr; 3. Automated CI/CD &rarr; 4. Continuous Observability.</p>
+          </div>
+        </div>
+
+        <div class="about-metrics reveal">
+          <div class="glass-card metric-card">
+            <span class="metric-number">150+</span>
+            <span class="metric-title">Production Clusters</span>
+            <p>Managed across AWS, GCP, and hybrid on-prem environments.</p>
+          </div>
+          <div class="glass-card metric-card">
+            <span class="metric-number">50M+</span>
+            <span class="metric-title">Daily Requests</span>
+            <p>Served with automated failover and zero-downtime upgrades.</p>
+          </div>
+          <div class="glass-card metric-card">
+            <span class="metric-number">24/7</span>
+            <span class="metric-title">Automated SRE</span>
+            <p>Proactive anomaly detection and instant incident response.</p>
+          </div>
+          <div class="glass-card metric-card">
+            <span class="metric-number">100%</span>
+            <span class="metric-title">Infrastructure as Code</span>
+            <p>Every resource versioned, peer-reviewed, and reproducible.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-tag">Get in Touch</span>
+          <h2 class="section-title">Ready to Scale Your Platform?</h2>
+          <p class="section-subtitle">
+            Tell us about your infrastructure goals or DevOps challenges. Our engineering team responds within one business day.
+          </p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+              <div>
+                <span class="info-label">Email</span>
+                <a href="mailto:hello@novacloud.io" class="info-value">hello@novacloud.io</a>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <span class="info-label">Location</span>
+                <span class="info-value">Jakarta &amp; Remote Worldwide</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="glass-card contact-form reveal" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Alex Rivera" required />
+            <span class="error-msg" id="name-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" name="email" placeholder="alex@company.com" required />
+            <span class="error-msg" id="email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us about your architecture, timeline, or goals..." required></textarea>
+            <span class="error-msg" id="message-error"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-text">Nova<span class="accent">Cloud</span></span>
+        </a>
+        <p>Modern cloud infrastructure &amp; DevOps automation for high-velocity teams.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year"></span> NovaCloud. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
