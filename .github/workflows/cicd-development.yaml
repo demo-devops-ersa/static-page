@@ -96,6 +96,12 @@ jobs:
           echo "${SECRET_JSON}" | jq -e 'type == "object"' >/dev/null
           echo "window.__ENV__ = ${SECRET_JSON};" > env.js
 
+      - name: Install Teleport
+        uses: teleport-actions/setup@v1
+        with:
+          version: auto
+          proxy: "${{ secrets.TELEPORT_SERVER }}:443"
+
       - name: Fetch credentials using Machine ID
         id: auth
         uses: teleport-actions/auth@v2
