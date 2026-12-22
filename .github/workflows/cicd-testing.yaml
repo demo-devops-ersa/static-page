@@ -63,7 +63,7 @@ jobs:
   deploy:
     needs: build-and-push
     environment: testing
-    runs-on: ubuntu-latest
+    runs-on: github-runner
     env:
       TOKEN_TELEPORT: ${{ secrets.TOKEN_TELEPORT }}
     steps:
