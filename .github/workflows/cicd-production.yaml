@@ -95,6 +95,7 @@ jobs:
     runs-on: github-runner
     permissions:
       contents: read
+      packages: read
       id-token: write
     steps:
       - uses: actions/checkout@v4
