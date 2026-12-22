@@ -12,6 +12,11 @@ env:
   REGISTRY: ghcr.io
   PROJECT: "static-page"
   ENVIRONMENT: "staging"
+  USER: "devops"
+  ENDPOINT: "vmi3503523"
+  WORKDIR: "code/static-page-staging"
+  DOCKERCOMPOSE: "ops/docker-compose-staging.yml"
+  VAULT_PATH: "app/static-page/staging"
 
 jobs:
   build-and-push:
@@ -60,12 +65,7 @@ jobs:
     environment: staging
     runs-on: ubuntu-latest
     env:
-      USER: ${{ vars.TELEPORT_USER }}
-      ENDPOINT: ${{ vars.TELEPORT_ENDPOINT }}
       TOKEN_TELEPORT: ${{ secrets.TOKEN_TELEPORT }}
-      WORKDIR: ${{ vars.DEPLOY_WORKDIR || 'code/static-page-staging' }}
-      DOCKERCOMPOSE: "ops/docker-compose-staging.yml"
-      VAULT_PATH: "app/static-page/staging"
     steps:
       - uses: actions/checkout@v4
 
