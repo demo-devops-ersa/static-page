@@ -17,7 +17,7 @@ env:
   WORKDIR: "code/static-page-staging"
   DOCKERCOMPOSE: "ops/docker-compose-staging.yml"
   VAULT_PATH: "app/static-page/staging"
-  TOKEN_TELEPORT: "token-bot-gha"
+  TOKEN_TELEPORT: "gha-deploy-token"
 
 jobs:
   build-and-push:
@@ -65,6 +65,9 @@ jobs:
     needs: build-and-push
     environment: staging
     runs-on: github-runner
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
 
