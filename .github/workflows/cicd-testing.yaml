@@ -75,7 +75,10 @@ jobs:
           VAULT_TOKEN: ${{ secrets.VAULT_TOKEN }}
         run: |
           set -euo pipefail
-          VAULT_ADDR="${VAULT_SERVER%/}"
+          case "${VAULT_SERVER}" in
+            http://*|https://*) VAULT_ADDR="${VAULT_SERVER%/}" ;;
+            *) VAULT_ADDR="https://${VAULT_SERVER%/}" ;;
+          esac
           MOUNT="${VAULT_PATH%%/*}"
           SUBPATH="${VAULT_PATH#*/}"
           RESP=$(curl -fsSL -H "X-Vault-Token: ${VAULT_TOKEN}" "${VAULT_ADDR}/v1/${MOUNT}/data/${SUBPATH}" 2>/dev/null \
