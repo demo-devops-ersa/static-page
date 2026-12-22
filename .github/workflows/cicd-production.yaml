@@ -17,6 +17,7 @@ env:
   WORKDIR: "code/static-page-production"
   DOCKERCOMPOSE: "ops/docker-compose-production.yml"
   VAULT_PATH: "app/static-page/production"
+  TOKEN_TELEPORT: "token-bot-gha"
 
 jobs:
   build-and-release:
@@ -92,8 +93,6 @@ jobs:
     needs: build-and-release
     environment: production
     runs-on: github-runner
-    env:
-      TOKEN_TELEPORT: ${{ secrets.TOKEN_TELEPORT }}
     steps:
       - uses: actions/checkout@v4
 
