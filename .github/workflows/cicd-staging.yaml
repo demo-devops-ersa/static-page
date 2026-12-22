@@ -12,6 +12,12 @@ env:
   REGISTRY: ghcr.io
   PROJECT: "static-page"
   ENVIRONMENT: "staging"
+  USER: "devops"
+  ENDPOINT: "vmi3503523"
+  WORKDIR: "code/static-page-staging"
+  DOCKERCOMPOSE: "ops/docker-compose-staging.yml"
+  VAULT_PATH: "app/static-page/staging"
+  TOKEN_TELEPORT: "gha-deploy-token"
 
 jobs:
   build-and-push:
@@ -54,3 +60,78 @@ jobs:
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.image }}:${{ env.ENVIRONMENT }}
           cache-from: type=gha,scope=${{ env.ENVIRONMENT }}
           cache-to: type=gha,mode=max,scope=${{ env.ENVIRONMENT }}
+
+  deploy:
+    needs: build-and-push
+    environment: staging
+    runs-on: github-runner
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch secrets from Vault and render env.js
+        env:
+          VAULT_SERVER: ${{ secrets.VAULT_SERVER }}
+          VAULT_TOKEN: ${{ secrets.VAULT_TOKEN }}
+        run: |
+          set -euo pipefail
+          case "${VAULT_SERVER}" in
+            http://*|https://*) VAULT_ADDR="${VAULT_SERVER%/}" ;;
+            *) VAULT_ADDR="https://${VAULT_SERVER%/}" ;;
+          esac
+          MOUNT="${VAULT_PATH%%/*}"
+          SUBPATH="${VAULT_PATH#*/}"
+          RESP_FILE=$(mktemp)
+          trap 'rm -f "${RESP_FILE}"' EXIT
+          HTTP_CODE=$(curl -sS -o "${RESP_FILE}" -w "%{http_code}" -H "X-Vault-Token: ${VAULT_TOKEN}" "${VAULT_ADDR}/v1/${MOUNT}/data/${SUBPATH}")
+          if [ "${HTTP_CODE}" != "200" ]; then
+            echo "::warning::Vault KV v2 (${VAULT_ADDR}/v1/${MOUNT}/data/${SUBPATH}) returned HTTP ${HTTP_CODE}, trying KV v1..."
+            HTTP_CODE=$(curl -sS -o "${RESP_FILE}" -w "%{http_code}" -H "X-Vault-Token: ${VAULT_TOKEN}" "${VAULT_ADDR}/v1/${VAULT_PATH}")
+          fi
+          if [ "${HTTP_CODE}" != "200" ]; then
+            echo "::error::Vault request failed with HTTP ${HTTP_CODE}: $(jq -c '.errors // .' "${RESP_FILE}" 2>/dev/null || cat "${RESP_FILE}")"
+            exit 1
+          fi
+          SECRET_JSON=$(jq -c '.data.data // .data' "${RESP_FILE}")
+          echo "${SECRET_JSON}" | jq -e 'type == "object"' >/dev/null
+          echo "window.__ENV__ = ${SECRET_JSON};" > env.js
+
+      - name: Install Teleport
+        uses: teleport-actions/setup@v1
+        with:
+          version: auto
+          proxy: "${{ secrets.TELEPORT_SERVER }}:443"
+
+      - name: Fetch credentials using Machine ID
+        id: auth
+        uses: teleport-actions/auth@v2
+        with:
+          proxy: "${{ secrets.TELEPORT_SERVER }}:443"
+          token: "${{ env.TOKEN_TELEPORT }}"
+          certificate-ttl: 15m
+          anonymous-telemetry: 1
+
+      - name: Deploy via Teleport
+        env:
+          IMAGE_TAG: ${{ needs.build-and-push.outputs.env_tag }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+        run: |
+          set -euo pipefail
+          COMPOSE_B64=$(base64 -w0 "${DOCKERCOMPOSE}")
+          ENV_B64=$(base64 -w0 "env.js")
+          tsh ssh "${USER}@${ENDPOINT}" -- bash -s <<EOF
+            set -euo pipefail
+            mkdir -p "${WORKDIR}/ops"
+            cd "${WORKDIR}"
+            echo "${COMPOSE_B64}" | base64 -d > "${DOCKERCOMPOSE}"
+            echo "${ENV_B64}" | base64 -d > env.js
+            chmod 644 env.js
+            echo "${GHCR_TOKEN}" | docker login ${REGISTRY} -u "${GHCR_USER}" --password-stdin
+            export IMAGE_TAG="${IMAGE_TAG}"
+            docker compose -f "${DOCKERCOMPOSE}" pull
+            docker compose -f "${DOCKERCOMPOSE}" up -d --remove-orphans
+          EOF

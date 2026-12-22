@@ -137,6 +137,15 @@ document.addEventListener("DOMContentLoaded", () => {
     revealEls.forEach((el) => el.classList.add("visible"));
   }
 
+  function isValidEmail(email) {
+    if (!email || /\s/.test(email)) return false;
+    const atIndex = email.indexOf("@");
+    if (atIndex <= 0 || atIndex !== email.lastIndexOf("@")) return false;
+    const domain = email.slice(atIndex + 1);
+    const parts = domain.split(".");
+    return parts.length >= 2 && parts.every((part) => part.length > 0);
+  }
+
   // Contact form validation & submission feedback
   const contactForm = document.getElementById("contact-form");
   const formStatus = document.getElementById("form-status");
@@ -164,8 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
         nameError.textContent = "";
       }
 
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(emailInput.value.trim())) {
+      if (!isValidEmail(emailInput.value.trim())) {
         emailError.textContent = "Please enter a valid email address.";
         valid = false;
       } else {
